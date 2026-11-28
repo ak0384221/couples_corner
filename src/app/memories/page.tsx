@@ -8,6 +8,7 @@ import { getProfilePageData } from "@/lib/navigation-data";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Heart } from "@/components/heart";
+import { photoUrl } from "@/lib/photo-url";
 
 function MemoriesLoading() {
   return (
@@ -100,19 +101,10 @@ async function MemoriesContent({
   const uniquePreviewPhotos = [...new Map(
     [...previewsByAlbum.values()].flat().map((photo) => [photo.id, photo]),
   ).values()];
-  const signedByPhoto = new Map<string, string>();
-  if (uniquePreviewPhotos.length) {
-    const paths = uniquePreviewPhotos.map((photo) => photo.thumb_path ?? photo.storage_path);
-    const { data: signedUrls, error: signedError } = await supabase.storage.from("photos").createSignedUrls(paths, 3600);
-    if (signedError || !signedUrls) throw new Error(`Could not create private album cover links: ${signedError?.message ?? "No links returned."}`);
-    signedUrls.forEach((signed, index) => {
-      const photo = uniquePreviewPhotos[index];
-      if (!photo || signed.error || !signed.signedUrl) {
-        throw new Error(`Could not create a private album cover link: ${signed.error ?? "No link returned."}`);
-      }
-      signedByPhoto.set(photo.id, signed.signedUrl);
-    });
-  }
+  const photoUrlsById = new Map(uniquePreviewPhotos.map((photo) => [
+    photo.id,
+    photoUrl(photo.thumb_path ?? photo.storage_path),
+  ]));
   const photoCounts = new Map(albumAssets.map((asset) => [asset.albumId, asset.count]));
   const totalPhotos = albumAssets.reduce((total, asset) => total + asset.count, 0);
   const avatarUrls = new Map("avatarUrls" in profileData ? profileData.avatarUrls : []);
@@ -179,7 +171,7 @@ async function MemoriesContent({
                       <span className="memory-preview-grid" aria-hidden="true">
                         {Array.from({ length: 3 }, (_, previewIndex) => {
                           const photo = previews[previewIndex];
-                          const src = photo ? signedByPhoto.get(photo.id) : null;
+                          const src = photo ? photoUrlsById.get(photo.id) : null;
                           return photo && src ? (
                             <span className={`memory-preview memory-preview-${previewIndex + 1}`} key={photo.id}>
                               <Image src={src} alt="" fill sizes="(max-width: 430px) 50vw, 190px" unoptimized priority={index === 0} loading={index === 0 ? undefined : "lazy"} decoding="async" />

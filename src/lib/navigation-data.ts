@@ -1,10 +1,7 @@
-import { cacheLife } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { photoUrl } from "@/lib/photo-url";
 
 export async function getDatesHomeData() {
-  "use cache: private";
-  cacheLife({ stale: 30 });
-
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
   if (authError) throw new Error(`Could not verify your session: ${authError.message}`);
@@ -64,9 +61,6 @@ export async function getDatesHomeData() {
 }
 
 export async function getProfilePageData(userId: string) {
-  "use cache: private";
-  cacheLife({ stale: 30 });
-
   const supabase = await createClient();
   const [membershipResult, profileResult] = await Promise.all([
     supabase.from("couple_members").select("couple_id").eq("user_id", userId).maybeSingle(),
@@ -78,14 +72,7 @@ export async function getProfilePageData(userId: string) {
   const membership = membershipResult.data;
   const myProfile = profileResult.data;
   if (!membership) {
-    let avatarUrl: string | null = null;
-    if (myProfile?.photo_path) {
-      const { data, error } = await supabase.storage
-        .from("photos")
-        .createSignedUrl(myProfile.photo_path, 3600);
-      if (error) throw new Error(`Could not create your private profile photo link: ${error.message}`);
-      avatarUrl = data.signedUrl;
-    }
+    const avatarUrl = myProfile?.photo_path ? photoUrl(myProfile.photo_path) : null;
     return { membership, myProfile, avatarUrl };
   }
 
@@ -113,17 +100,7 @@ export async function getProfilePageData(userId: string) {
 
   const people = [myProfile, partnerResult.data].filter((person) => person !== null);
   const avatarPeople = people.filter((person) => person.photo_path);
-  const avatarResult = avatarPeople.length
-    ? await supabase.storage.from("photos").createSignedUrls(avatarPeople.map((person) => person.photo_path!), 3600)
-    : { data: [], error: null };
-  if (avatarResult.error) throw new Error(`Could not create avatar links: ${avatarResult.error.message}`);
-  const avatarUrls = avatarPeople.map((person, index) => {
-    const signed = avatarResult.data?.[index];
-    if (signed?.error || !signed?.signedUrl) {
-      throw new Error(`Could not create an avatar link: ${signed?.error ?? "No link returned."}`);
-    }
-    return [person.id, signed.signedUrl] as const;
-  });
+  const avatarUrls = avatarPeople.map((person) => [person.id, photoUrl(person.photo_path!)] as const);
 
   return {
     membership,

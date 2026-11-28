@@ -1,11 +1,18 @@
 import { notFound } from "next/navigation";
 import { ProfileForm } from "@/components/profile-form";
 import { AppFrame } from "@/components/app-frame";
-import { Card } from "@/components/ui";
+import { Card, ErrorMessage } from "@/components/ui";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
+import { t } from "@/lib/text";
+import { photoUrl } from "@/lib/photo-url";
 
-export default async function EditProfilePage() {
+export default async function EditProfilePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ cleanup?: string }>;
+}) {
+  const params = await searchParams;
   const user = await requireUser();
   const supabase = await createClient();
   const { data: profile, error } = await supabase
@@ -15,14 +22,11 @@ export default async function EditProfilePage() {
     .maybeSingle();
   if (error) throw new Error(`Could not load your profile: ${error.message}`);
   if (!profile) notFound();
-  const { data: avatar, error: avatarError } = profile.photo_path
-    ? await supabase.storage.from("photos").createSignedUrl(profile.photo_path, 3600)
-    : { data: null, error: null };
-  if (avatarError) throw new Error(`Could not create your private profile photo link: ${avatarError.message}`);
   return (
     <AppFrame title="Edit my profile" backHref="/profile">
       <Card>
-        <ProfileForm profile={profile} avatarUrl={avatar?.signedUrl ?? null} editing />
+        {params.cleanup === "failed" ? <ErrorMessage>{t.settings.avatarCleanupFailed}</ErrorMessage> : null}
+        <ProfileForm profile={profile} avatarUrl={profile.photo_path ? photoUrl(profile.photo_path) : null} editing />
       </Card>
     </AppFrame>
   );

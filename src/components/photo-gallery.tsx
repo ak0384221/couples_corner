@@ -8,6 +8,7 @@ type GalleryPhoto = {
   id: string;
   url: string;
   thumbnailUrl: string | null;
+  canDelete: boolean;
 };
 
 export function PhotoGallery({
@@ -205,19 +206,21 @@ function PhotoTile({
           className="object-cover"
         />
       </button>
-      <details className="photo-action-menu">
-        <summary aria-label={`Photo ${index + 1} options`} title="Photo options">•••</summary>
-        <div className="photo-action-popover">
-          <form
-            action={deleteAction}
-            onSubmit={(event) => {
-              if (!window.confirm("Delete this photo? This cannot be undone.")) event.preventDefault();
-            }}
-          >
-            <button type="submit" className="photo-action-delete">Delete photo</button>
-          </form>
-        </div>
-      </details>
+      {photo.canDelete ? (
+        <details className="photo-action-menu">
+          <summary aria-label={`Photo ${index + 1} options`} title="Photo options">•••</summary>
+          <div className="photo-action-popover">
+            <form
+              action={deleteAction}
+              onSubmit={(event) => {
+                if (!window.confirm("Delete this photo? This cannot be undone.")) event.preventDefault();
+              }}
+            >
+              <button type="submit" className="photo-action-delete">Delete photo</button>
+            </form>
+          </div>
+        </details>
+      ) : null}
     </article>
   );
 }
