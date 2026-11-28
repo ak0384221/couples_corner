@@ -4,7 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 function escapeCalendarText(value: string): string {
   return value
     .replace(/\\/g, "\\\\")
-    .replace(/\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "")
     .replace(/,/g, "\\,")
     .replace(/;/g, "\\;");
 }

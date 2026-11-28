@@ -6,9 +6,10 @@ import { AppFrame } from "@/components/app-frame";
 import { Card, Field } from "@/components/ui";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
+import { t } from "@/lib/text";
 import { z } from "zod";
 
-type SearchParams = Promise<{ username?: string; sent?: string; declined?: string; email?: string; optional?: string }>;
+type SearchParams = Promise<{ username?: string; sent?: string; declined?: string; email?: string; optional?: string; unpaired?: string }>;
 
 export default async function PairPage({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireUser();
@@ -67,6 +68,7 @@ export default async function PairPage({ searchParams }: { searchParams: SearchP
   return (
     <AppFrame title={`Hi, ${profile.name}`}>
       <div className="space-y-4">
+        {params.unpaired ? <Card><p role="status">{t.settings.unpaired}</p></Card> : null}
         {incoming.map((request) => (
           <Card key={request.request_id}>
             <div className="flex items-center gap-3">

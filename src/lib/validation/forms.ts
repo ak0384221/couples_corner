@@ -6,6 +6,8 @@ import { optionalMapsUrlSchema } from "./maps-url";
 const requiredText = (max: number, label: string) =>
   z.string().trim().min(1, `${label} is required.`).max(max, `${label} is too long.`);
 
+const noControlCharacters = (value: string) => !/[\u0000-\u001f\u007f]/.test(value);
+
 export const profileSchema = z.object({
   name: requiredText(60, "Name"),
   username: z
@@ -20,15 +22,15 @@ export const profileSchema = z.object({
 });
 
 export const dateSchema = z.object({
-  name: z.string().trim().max(80),
+  name: z.string().trim().max(80).refine(noControlCharacters, "Remove control characters."),
   mood: requiredText(40, "Choose a mood"),
   activity: requiredText(40, "Choose an activity"),
   placeId: z.string().uuid().optional(),
-  placeName: z.string().trim().max(120),
-  address: z.string().trim().max(300),
+  placeName: z.string().trim().max(120).refine(noControlCharacters, "Remove control characters."),
+  address: z.string().trim().max(300).refine(noControlCharacters, "Remove control characters."),
   mapsUrl: optionalMapsUrlSchema,
   savePlace: z.boolean(),
-  food: requiredText(40, "Choose something to eat"),
+  food: requiredText(40, "Choose something to eat").refine(noControlCharacters, "Remove control characters."),
   day: z.iso.date("Choose a valid date."),
   startTime: z.string().regex(/^\d{2}:\d{2}$/, "Choose a time."),
   timeLabel: requiredText(40, "Choose a time of day"),

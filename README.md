@@ -18,10 +18,21 @@ UI screens: `docs/ui/Our_Date_Planner.pdf`. Status: **Phase 0 (setup) and Phase 
 ## Database
 
 Paste each file from `supabase/migrations/` into the Supabase SQL Editor, in order:
-`001` to `017`. Migration `007` runs integrity checks; `016` adds the public Explore feed
-and its starter posts, and `017` adds couple-shared important dates. Apply migrations
-before `npm run build`; the Explore feed is cached and prerendered from the database
-during the build. Details are in the comments at the top of each file.
+`001` to `019`. Migration `007` runs integrity checks; `016` adds Explore starter posts,
+`017` adds important dates, and `019` applies the security hardening changes. Details are
+in the comments at the top of each file.
+
+## Required Supabase Auth settings
+
+- Disable new user sign-ups and anonymous sign-ins in Supabase Auth. The app has no signup
+  flow, but this dashboard setting is what prevents direct Auth API sign-ups.
+- Require reauthentication for password changes in Supabase Auth. The app checks the
+  current password and signs out other sessions after a successful change; this provider
+  setting also protects direct `updateUser` calls.
+- Every app account must have a verified TOTP factor. The app guides unconfigured accounts
+  through `/two-factor`; database and Storage access require AAL2 after migration `019`.
+- Server-side photo uploads and cleanup require `SUPABASE_SERVICE_ROLE_KEY`. Keep it
+  server-only; direct client uploads are denied.
 
 ## Rules to keep
 

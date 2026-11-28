@@ -9,10 +9,12 @@ export function AlbumManagement({
   albumId,
   title,
   albumDate,
+  canDelete,
 }: {
   albumId: string;
   title: string;
   albumDate: string;
+  canDelete: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [state, formAction, pending] = useActionState(
@@ -31,18 +33,20 @@ export function AlbumManagement({
           <button type="button" className="action-menu-item" onClick={() => setEditing(true)}>
             Edit album
           </button>
-          <form
-            action={deleteAction}
-            onSubmit={(event) => {
-              if (!window.confirm(`Delete album "${title}" and all its photos? This cannot be undone.`)) {
-                event.preventDefault();
-              }
-            }}
-          >
-            <button type="submit" className="action-menu-item text-danger">
-              Delete album
-            </button>
-          </form>
+          {canDelete ? (
+            <form
+              action={deleteAction}
+              onSubmit={(event) => {
+                if (!window.confirm(`Delete album "${title}" and all your photos? This cannot be undone.`)) {
+                  event.preventDefault();
+                }
+              }}
+            >
+              <button type="submit" className="action-menu-item text-danger">
+                Delete album
+              </button>
+            </form>
+          ) : null}
         </div>
       </details>
       {editing ? (

@@ -40,9 +40,14 @@ export function LoginForm() {
     if (assurance.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
       const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
       const factor = factors?.totp.find((item) => item.status === "verified");
-      if (factorsError || !factor) {
+      if (factorsError) {
         setError("Two-factor authentication is required, but no verified authenticator is available.");
         setBusy(false);
+        return;
+      }
+      if (!factor) {
+        router.replace("/two-factor");
+        router.refresh();
         return;
       }
       const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({
@@ -56,6 +61,12 @@ export function LoginForm() {
       setFactorId(factor.id);
       setChallengeId(challenge.id);
       setBusy(false);
+      return;
+    }
+
+    if (assurance.currentLevel !== "aal2") {
+      router.replace("/two-factor");
+      router.refresh();
       return;
     }
 

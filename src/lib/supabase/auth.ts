@@ -17,5 +17,11 @@ export const getCurrentUser = cache(async function getCurrentUser() {
 export const requireUser = cache(async function requireUser() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  const supabase = await createClient();
+  const { data: assurance, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error) throw new Error("We could not verify your sign-in assurance. Please try again.");
+  if (assurance.currentLevel !== "aal2") {
+    redirect(assurance.nextLevel === "aal2" ? "/login?mfa=1" : "/two-factor");
+  }
   return user;
 });

@@ -11,4 +11,5 @@ export type ExplorePost = {
   category: ExploreCategory;
   content: string;
   created_at: string;
+  is_own: boolean;
 };

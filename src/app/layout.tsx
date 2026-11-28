@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Quicksand } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 import { t } from "@/lib/text";
@@ -44,7 +45,8 @@ export const viewport: Viewport = {
   themeColor: "#fff3f6",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await headers();
   return (
     <html
       lang="en"

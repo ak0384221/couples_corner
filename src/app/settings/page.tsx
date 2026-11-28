@@ -6,6 +6,8 @@ import { Card } from "@/components/ui";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
 import { EMAIL_DELIVERY_PAUSED } from "@/lib/notifications/email";
+import { t } from "@/lib/text";
+import { UnpairForm } from "@/components/unpair-form";
 
 export default async function SettingsPage() {
   const user = await requireUser();
@@ -43,13 +45,15 @@ export default async function SettingsPage() {
           <PasswordForm />
         </Card>
         <Card>
-          <p className="font-bold">Two-factor login</p>
-          <p className="mt-1 text-sm text-ink-soft">Authenticator-app verification is supported at sign-in. Enroll a verified TOTP factor in Supabase Auth before requiring it for these accounts.</p>
+          <p className="font-bold">{t.settings.twoFactorTitle}</p>
+          <p className="mt-1 text-sm text-ink-soft">{t.settings.twoFactorBody}</p>
+          <Link className="secondary-button mt-3 w-full" href="/two-factor">{t.settings.twoFactorManage}</Link>
         </Card>
         <Card>
           <p className="font-bold">Your little corner</p>
           <p className="mt-1 text-sm text-ink-soft">{members ? "You are paired with your person." : "You can use your profile now and add your partner later."}</p>
           {!members ? <Link className="primary-button mt-4 w-full" href="/pair">Find and add partner</Link> : null}
+          {members ? <><p className="mt-3 text-sm text-ink-soft">{t.settings.unpairBody}</p><UnpairForm /></> : null}
         </Card>
         <form action={signOutEverywhere}><button className="secondary-button w-full">Sign out of all devices</button></form>
         <form action={signOut}><button className="primary-button w-full">Sign out</button></form>
