@@ -34,11 +34,15 @@ export async function AppFrame({
   title,
   backHref,
   children,
+  headerStart,
+  hideTitle = false,
   className = "",
 }: {
   title: string;
   backHref?: string;
   children: React.ReactNode;
+  headerStart?: React.ReactNode;
+  hideTitle?: boolean;
   className?: string;
 }) {
   return (
@@ -47,12 +51,19 @@ export async function AppFrame({
         {backHref ? (
           <AppBackButton fallback={backHref} />
         ) : null}
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate love-page-title text-3xl font-semibold">{title}</h1>
+        {headerStart ? <div className="flex shrink-0 items-center gap-2">{headerStart}</div> : null}
+        {hideTitle ? (
+          <h1 className="sr-only">{title}</h1>
+        ) : (
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate love-page-title text-3xl font-semibold">{title}</h1>
+          </div>
+        )}
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <Suspense fallback={null}>
+            <NotificationLink />
+          </Suspense>
         </div>
-        <Suspense fallback={null}>
-          <NotificationLink />
-        </Suspense>
       </header>
       {children}
     </div>
