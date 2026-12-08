@@ -92,7 +92,6 @@
 .heart {
   align-items: center;
   display: flex;
-  filter: drop-shadow(0 0 10px rgba(230, 130, 188, 0.95));
   height: 72px;
   justify-content: center;
   left: 50%;
@@ -105,7 +104,7 @@
 }
 
 .heart svg {
-  color: #e94870;
+  color: #e76396;
 }
 
 @keyframes drift {

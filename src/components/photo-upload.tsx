@@ -70,11 +70,11 @@ async function makeThumbnail(file: File): Promise<File> {
       }
       if (Math.max(canvas.width, canvas.height) <= 250) {
         const blob = await canvasJpeg(canvas, 0.2);
-        if (blob.size <= MAX_PHOTO_BYTES) {
+        if (blob.size <= MAX_THUMBNAIL_BYTES) {
           return new File([blob], `${crypto.randomUUID()}.jpg`, { type: "image/jpeg" });
         }
-        break;
       }
+      if (canvas.width === 1 && canvas.height === 1) break;
       scale *= 0.8;
     }
   } finally {
