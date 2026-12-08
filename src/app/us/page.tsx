@@ -111,6 +111,7 @@ export default async function UsPage({ searchParams }: { searchParams: Promise<{
           <CoupleFogHeart
             me={me ? { name: me.name, avatarUrl: avatarUrls.get(me.id) ?? null } : null}
             partner={partner ? { name: partner.name, avatarUrl: avatarUrls.get(partner.id) ?? null } : null}
+            className="profile-couple-visual"
           />
           <h2 className="profile-couple-title">
             <span className="profile-couple-line">

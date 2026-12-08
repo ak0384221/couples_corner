@@ -830,6 +830,10 @@ section.rounded-card.love-profile-card {
   padding: 0.5rem 1rem 0.75rem;
 }
 
+.profile-page-frame .profile-couple-visual {
+  height: clamp(260px, 46svh, 320px);
+}
+
 .profile-menu {
   position: relative;
 }

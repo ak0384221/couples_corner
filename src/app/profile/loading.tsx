@@ -7,7 +7,7 @@ export default function ProfileLoading() {
     <AppFrame title="Profile" className="profile-page-frame">
       <div className="skeleton-fade space-y-4" aria-label="Loading profile">
         <Card className="love-profile-card text-center">
-          <CoupleFogHeart me={null} partner={null} showEmptyAvatars />
+          <CoupleFogHeart me={null} partner={null} showEmptyAvatars className="profile-couple-visual" />
           <div className="profile-couple-title space-y-2" aria-hidden="true">
             <div className="ui-skeleton mx-auto h-7 w-48 max-w-full rounded-full" />
             <div className="ui-skeleton mx-auto h-4 w-56 max-w-full rounded-full" />
