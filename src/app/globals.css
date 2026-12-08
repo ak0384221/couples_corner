@@ -311,117 +311,23 @@ select.field-input {
   text-align: center;
 }
 
+.memory-intro > .memory-couple-visual {
+  margin-top: 3rem;
+}
+
 .memory-brand {
   font-size: 1rem;
   letter-spacing: 0.06em;
-}
-
-.memory-couple-people {
-  align-items: center;
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
-  margin: 0 auto;
-  max-height: 360px;
-  min-height: 290px;
-  width: 100%;
-  max-width: 360px;
-  position: relative;
-  justify-items: center;
-}
-
-.memory-couple-people::before {
-  background:
-    radial-gradient(circle,
-      transparent 0 30%,
-      rgb(255 255 255 / 66%) 33%,
-      rgb(116 218 226 / 46%) 43%,
-      transparent 51% 55%,
-      rgb(255 255 255 / 62%) 58%,
-      rgb(105 211 221 / 42%) 68%,
-      transparent 76% 79%,
-      rgb(255 255 255 / 50%) 82%,
-      rgb(104 207 218 / 32%) 90%,
-      transparent 96%);
-  border-radius: 50%;
-  box-shadow: 0 0 30px 14px rgb(68 194 210 / 18%);
-  content: "";
-  filter: blur(7px);
-  height: 390px;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 390px;
-  z-index: 0;
-}
-
-.memory-couple-people::after {
-  background: radial-gradient(circle, rgb(85 210 221 / 20%) 0 38%, rgb(95 213 222 / 12%) 58%, transparent 74%);
-  border-radius: 50%;
-  content: "";
-  filter: blur(22px);
-  height: 340px;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 340px;
-  z-index: 0;
-}
-
-.memory-person {
-  grid-row: 1;
-  left: auto;
-  position: relative;
-  top: auto;
-  transform: none;
-}
-
-.memory-person-1 {
-  grid-column: 1;
-}
-
-.memory-person-2 {
-  grid-column: 3;
-}
-
-.memory-couple-heart {
-  align-items: center;
-  display: flex;
-  filter: drop-shadow(0 0 8px rgb(237 48 103 / 84%));
-  height: 58px;
-  justify-content: center;
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  width: 58px;
-  z-index: 2;
-}
-
-.memory-couple-heart svg {
-  color: #f34278;
-}
-
-.memory-couple-heart svg path {
-  stroke: none;
-}
-
-.memory-person {
-  height: 58px;
-  width: 58px;
-  transform-origin: center;
-  animation: memory-person-bubble 2.4s ease-in-out infinite;
-}
-
-.memory-person-2 {
-  animation-delay: 180ms;
 }
 
 .memory-lock-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.memory-intro > .memory-lock-copy {
+  margin-top: 4rem;
 }
 
 .memory-lock-copy h1 {
@@ -532,38 +438,6 @@ select.field-input {
 .memory-create-form {
   border-top: 1px solid rgb(194 50 94 / 12%);
   padding: 1rem;
-}
-
-.memory-person {
-  align-items: center;
-  border:2px solid white;
-  border-radius: 50%;
-  box-shadow: 0 6px 16px rgb(41 80 91 / 17%);
-  color: var(--primary);
-  display: flex;
-  height: 64px;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  width: 64px;
-  z-index: 1;
-}
-
-.memory-person-1 {
-  background: #ffd1de;
-}
-
-.memory-person-2 {
-  background: #c9eff2;
-}
-
-.memory-person > svg {
-  height: 34px;
-  width: 34px;
-}
-
-.memory-person > img {
-  object-fit: cover;
 }
 
 .memory-lock {
@@ -728,14 +602,6 @@ select.field-input {
     left: -1.95rem;
   }
 
-  .memory-couple-people {
-    max-width: 290px;
-  }
-
-  .memory-person {
-    height: 58px;
-    width: 58px;
-  }
 }
 
 .action-menu,
@@ -946,9 +812,26 @@ section.rounded-card.love-profile-card {
   padding-top: 0.75rem;
 }
 
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 .profile-page-frame .love-header {
   margin-bottom: 0;
   min-height: 0;
+}
+
+.profile-couple-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.love-profile-card.profile-couple-card > .profile-couple-title {
+  margin: auto auto 0;
+  padding-top: 0.75rem;
 }
 
 .love-profile-card > h2,
@@ -959,6 +842,78 @@ section.rounded-card.love-profile-card {
 
 .love-profile-card > h2 {
   text-shadow: 0 1px 5px rgb(255 255 255 / 62%);
+}
+
+.love-profile-card > .profile-couple-title {
+  color: #b4235a;
+  font-family: var(--font-wedding-script), cursive;
+  font-size: clamp(2rem, 7.5vw, 2.6rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0.75rem auto 0;
+  max-width: 24ch;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 55%), 0 3px 8px rgb(73 22 47 / 45%);
+  text-wrap: balance;
+}
+
+.profile-couple-title::before {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 92%), transparent);
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 0 auto 0.35rem;
+  width: 3rem;
+}
+
+.profile-couple-ampersand {
+  color: #e83e76;
+  font-size: 0.9em;
+}
+
+.profile-couple-title::after {
+  color: #fff;
+  content: "♥";
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1;
+  margin: 0.25rem auto 0;
+  text-shadow: 0 2px 8px rgb(233 72 112 / 65%);
+}
+
+.profile-together-since {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-together-since > span {
+  color: #8f3152;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-together-since > time {
+  color: #fff;
+  font-family: var(--font-wedding-script), cursive;
+  font-size: clamp(1.45rem, 5.5vw, 1.75rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 7px rgb(69 32 55 / 48%), 0 0 8px rgb(255 255 255 / 35%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .profile-couple-card {
+    min-height: calc(100svh - 7rem);
+  }
 }
 
 .love-header {
@@ -981,11 +936,62 @@ section.rounded-card {
   box-shadow: 0 7px 18px rgb(85 55 68 / 6%);
 }
 
+section.rounded-card.home-shortcut-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 112px;
+  padding: 1rem;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.home-shortcut-card:hover {
+  box-shadow: 0 12px 24px rgb(85 55 68 / 12%);
+  transform: translateY(-2px);
+}
+
+.home-shortcut-memories {
+  background: linear-gradient(145deg, #e5faf7, #ccefeb);
+  border-color: rgb(74 174 180 / 22%);
+}
+
+.home-shortcut-dates {
+  background: linear-gradient(145deg, #fff0f5, #f8dce8);
+  border-color: rgb(221 106 145 / 20%);
+}
+
+.home-shortcut-settings {
+  background: linear-gradient(145deg, #f5f0ff, #e8def9);
+  border-color: rgb(139 114 196 / 22%);
+}
+
+.home-shortcut-profile {
+  background: linear-gradient(145deg, #fff5e9, #ffe2d5);
+  border-color: rgb(220 136 101 / 22%);
+}
+
+.home-shortcut-icon {
+  align-items: center;
+  aspect-ratio: 1;
+  background: rgb(255 255 255 / 62%);
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgb(85 55 68 / 8%);
+  display: inline-flex;
+  justify-content: center;
+  width: 40px;
+}
+
+.home-shortcut-icon svg {
+  height: 28px;
+  width: 28px;
+}
+
 .profile-stats section.rounded-card {
   background: transparent;
   border-color: rgb(255 255 255 / 35%);
   box-shadow: none;
-  padding: 1rem 0.35rem;
+  padding: 0.7rem 0.3rem;
 }
 
 .profile-stats section.rounded-card > p:first-child {
@@ -1198,7 +1204,9 @@ section.rounded-card.celebration-birthday {
 }
 
 .love-empty {
-  background: rgb(255 255 255 / 94%) !important;
+  background: linear-gradient(145deg, #fff4f8, #fbe0eb);
+  border-color: rgb(224 120 153 / 28%);
+  box-shadow: 0 10px 24px rgb(193 46 98 / 9%);
   min-height: 210px;
   display: flex;
   flex-direction: column;
@@ -1208,27 +1216,18 @@ section.rounded-card.celebration-birthday {
 
 .love-ring-small {
   align-items: center;
-  background: #e7edf1;
-  border: 10px solid #e3eff3;
-  border-radius: 999px;
-  box-shadow: 0 0 0 10px rgb(255 255 255 / 55%);
   display: flex;
-  height: 92px;
+  height: 72px;
   justify-content: center;
-  margin-bottom: 22px;
-  width: 92px;
+  margin-bottom: 0.5rem;
+  width: 72px;
 }
 
-.love-ring-small span {
-  align-items: center;
-  background: #61c7dd;
-  border-radius: 999px;
-  color: var(--heart);
-  display: flex;
-  height: 64px;
-  justify-content: center;
+.love-ring-small svg {
+  filter: drop-shadow(0 5px 9px rgb(225 61 108 / 32%));
+  height: 58px;
+  overflow: visible;
   width: 64px;
-  font-size: 1.65rem;
 }
 
 .login-heart-rings {
@@ -1325,10 +1324,9 @@ section.rounded-card.celebration-birthday {
 .bottom-nav-pill {
   align-items: center;
   display: flex;
-  gap: 0.65rem;
-  justify-content: center;
+  justify-content: space-evenly;
   pointer-events: auto;
-  width: auto;
+  width: min(calc(100% - 2rem), 390px);
 }
 
 .bottom-nav a {
@@ -1606,45 +1604,9 @@ section.rounded-card.celebration-birthday {
   box-shadow: 0 7px 22px rgb(65 77 103 / 5%);
 }
 
-.profile-skeleton-rings {
-  align-items: center;
-  aspect-ratio: 1;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 24%) 0 38%, transparent 39% 47%, rgb(215 234 240 / 62%) 48% 57%, transparent 58% 64%, rgb(255 255 255 / 54%) 65% 73%, transparent 74%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 9px rgb(233 239 242 / 38%), 0 0 24px 18px rgb(255 255 255 / 20%);
-  display: flex;
-  height: 180px;
-  justify-content: center;
-  margin: 0 auto 20px;
-  width: 180px;
-}
-
 .memory-intro-skeleton {
   display: flex;
   flex-direction: column;
-}
-
-.memory-skeleton-person {
-  border: 4px solid rgb(255 255 255 / 88%);
-  border-radius: 50%;
-  height: 76px;
-  width: 76px;
-}
-
-.memory-skeleton-person:first-child {
-  grid-column: 1;
-}
-
-.memory-skeleton-person:nth-child(2) {
-  grid-column: 3;
-}
-
-.memory-skeleton-albums {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-left: 2.65rem;
 }
 
 @keyframes skeleton-fade-in {
@@ -1661,11 +1623,6 @@ section.rounded-card.celebration-birthday {
   to {
     transform: translateX(290%);
   }
-}
-
-@keyframes memory-person-bubble {
-  0%, 100% { transform: scale(0.92); }
-  50% { transform: scale(1.1); }
 }
 
 .status-pill {

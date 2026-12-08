@@ -3,42 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { AlbumCreateForm } from "@/components/album-create-form";
 import { AppFrame } from "@/components/app-frame";
+import { CoupleFogHeart } from "@/components/couple-fog-heart";
+import { MemoriesLoading } from "@/components/memories-loading";
 import { Card } from "@/components/ui";
 import { getProfilePageData } from "@/lib/navigation-data";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
-import { Heart } from "@/components/heart";
 import { photoUrl } from "@/lib/photo-url";
-
-function MemoriesLoading() {
-  return (
-    <AppFrame title="Our memories" className="memory-app-frame">
-      <div className="memory-page skeleton-fade" aria-label="Loading memories">
-        <section className="memory-intro memory-intro-skeleton" aria-hidden="true">
-          <div className="memory-couple-people">
-            <div className="memory-skeleton-person ui-skeleton" />
-            <div className="memory-skeleton-person ui-skeleton" />
-            <div className="memory-couple-heart"><Heart size={54} /></div>
-          </div>
-          <div className="memory-lock-copy">
-            <div className="ui-skeleton mx-auto h-7 w-48 rounded-full" />
-            <div className="ui-skeleton mx-auto mt-3 h-10 w-56 max-w-full rounded-card" />
-          </div>
-          <div className="ui-skeleton mx-auto mt-auto h-4 w-32 rounded-full" />
-        </section>
-        <div className="memory-content">
-          <div className="ui-skeleton h-20 rounded-card" />
-          <div className="ui-skeleton mt-5 h-7 w-36 rounded-full" />
-          <div className="memory-skeleton-albums mt-4">
-            {Array.from({ length: 4 }, (_, index) => (
-              <div className="ui-skeleton aspect-square rounded-card" key={index} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </AppFrame>
-  );
-}
 
 export default function MemoriesPage({
   searchParams,
@@ -108,28 +79,20 @@ async function MemoriesContent({
   const photoCounts = new Map(albumAssets.map((asset) => [asset.albumId, asset.count]));
   const totalPhotos = albumAssets.reduce((total, asset) => total + asset.count, 0);
   const avatarUrls = new Map("avatarUrls" in profileData ? profileData.avatarUrls : []);
-  const people = [
-    profileData.myProfile,
-    "partner" in profileData ? profileData.partner : null,
-  ].filter((person) => person !== null);
+  const myProfile = profileData.myProfile;
+  const partner = "partner" in profileData ? profileData.partner : null;
 
   return (
     <AppFrame title="Our memories" className="memory-app-frame">
       <div className="memory-page">
         <section className="memory-intro" aria-label="Our shared memories">
           {/* <p className="memory-brand">LoveAlarm</p> */}
-          <div className="memory-couple-people" aria-hidden="true">
-            {[0, 1].map((slot) => {
-              const person = people[slot];
-              const avatar = person ? avatarUrls.get(person.id) : null;
-              return (
-                <span className={`memory-person memory-person-${slot + 1}`} key={person?.id ?? slot}>
-                  {avatar ? <Image src={avatar} alt="" fill sizes="74px" unoptimized /> : <PersonIcon />}
-                </span>
-              );
-            })}
-            <span className="memory-couple-heart"><Heart size={60} /></span>
-          </div>
+          <CoupleFogHeart
+            me={myProfile ? { name: myProfile.name, avatarUrl: avatarUrls.get(myProfile.id) ?? null } : null}
+            partner={partner ? { name: partner.name, avatarUrl: avatarUrls.get(partner.id) ?? null } : null}
+            showEmptyAvatars
+            className="memory-couple-visual"
+          />
           <div className="memory-lock-copy">
             <span className="memory-lock" aria-hidden="true"><LockIcon /></span>
             <h1>Your heart is locked</h1>
@@ -201,15 +164,6 @@ async function MemoriesContent({
         </section>
       </div>
     </AppFrame>
-  );
-}
-
-function PersonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.5" />
-      <path d="M4.5 20c.7-3.6 3.3-5.5 7.5-5.5s6.8 1.9 7.5 5.5" strokeLinecap="round" />
-    </svg>
   );
 }
 
