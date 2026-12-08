@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppFrame } from "@/components/app-frame";
-import { Heart } from "@/components/heart";
+import { CoupleFogHeart } from "@/components/couple-fog-heart";
 import { Card } from "@/components/ui";
 import { DHAKA_TIME_ZONE } from "@/lib/dhaka-time";
 import { getProfilePageData } from "@/lib/navigation-data";
@@ -97,24 +97,29 @@ export default async function UsPage({ searchParams }: { searchParams: Promise<{
     `${monthsTogether} ${monthsTogether === 1 ? "month" : "months"}`,
     `${remainingDaysTogether} ${remainingDaysTogether === 1 ? "day" : "days"}`,
   ].join(", ");
+  const sinceDisplay = since.toLocaleDateString("en", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
   const avatarUrls = new Map<string, string>(avatarEntries);
   return (
-    <AppFrame title="Profile">
-      <div className="space-y-4">
+    <AppFrame title="Profile" className="profile-page-frame">
+      <div className="profile-content">
         {profileUpdated ? <Card className="border-primary/40 bg-blush text-center font-bold text-primary"><p role="status">Your profile was updated successfully.</p></Card> : null}
-        <Card className="love-profile-card text-center">
-          <div className="profile-avatar-orbit profile-avatar-orbit-paired">
-            {[me, partner].filter((person) => person !== null).map((person) => (
-              person ? avatarUrls.get(person.id)
-                ? <Image key={person.id} src={avatarUrls.get(person.id)!} alt="" width={84} height={84} unoptimized className="profile-avatar profile-avatar-photo object-cover" />
-                : <div key={person.id} className="profile-avatar profile-avatar-initial">{person.name.charAt(0).toUpperCase()}</div>
-                : null
-            ))}
-            <Heart size={32} />
+        <Card className="love-profile-card profile-couple-card text-center">
+          <CoupleFogHeart
+            me={me ? { name: me.name, avatarUrl: avatarUrls.get(me.id) ?? null } : null}
+            partner={partner ? { name: partner.name, avatarUrl: avatarUrls.get(partner.id) ?? null } : null}
+          />
+          <h2 className="profile-couple-title">
+            {me?.name} <span className="profile-couple-ampersand">&amp;</span> {partner?.name ?? "your person"}
+          </h2>
+          <div className="profile-together-since">
+            <span>Since</span>
+            <time dateTime={sinceDate}>{sinceDisplay}</time>
           </div>
-          <h2 className="mt-4 text-2xl font-bold">{me?.name} &amp; {partner?.name ?? "your person"}</h2>
-          {partner ? <p className="mt-1 text-sm text-ink-soft">@{partner.username} · {partner.bio ?? "Your favorite person."}</p> : null}
-          <p className="mt-4 text-sm text-ink-soft">Together since {since.toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</p>
         </Card>
         <div className="profile-stats grid grid-cols-3 gap-2 text-center">
           <Stat value={daysTogether.toLocaleString()} label="days together" detail={durationLabel} />

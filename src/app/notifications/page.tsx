@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { markAllNotificationsRead, markNotificationRead } from "@/app/actions";
 import { AppFrame } from "@/components/app-frame";
+import { NotificationsLoading } from "@/components/notifications-loading";
 import { Card } from "@/components/ui";
 import { formatDhakaTimestamp } from "@/lib/dhaka-time";
 import { requireUser } from "@/lib/supabase/auth";
@@ -23,18 +24,6 @@ function notificationHref(type: string, id: string | null): string {
   if (type === "photos_added") return `/memories/${id}`;
   if (type.startsWith("pair") || type === "paired") return "/pair";
   return "/";
-}
-
-function NotificationsLoading() {
-  return (
-    <AppFrame title="Notifications" backHref="/">
-      <div className="skeleton-fade space-y-3" aria-label="Loading notifications">
-        {Array.from({ length: 3 }, (_, index) => (
-          <div className="ui-skeleton h-24 rounded-card" key={index} />
-        ))}
-      </div>
-    </AppFrame>
-  );
 }
 
 export default function NotificationsPage() {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Quicksand } from "next/font/google";
+import { Great_Vibes, Inter, Quicksand } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
@@ -14,6 +14,13 @@ const quicksand = Quicksand({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-celebration-quote",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-wedding-script",
   display: "swap",
 });
 
@@ -50,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${quicksand.variable} ${inter.variable}`}
+      className={`${quicksand.variable} ${inter.variable} ${greatVibes.variable}`}
     >
       <body>
         <AppShell>{children}</AppShell>
